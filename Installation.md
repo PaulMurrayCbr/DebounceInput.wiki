@@ -1,4 +1,4 @@
-You can get the library by [downloading the zip](https://github.com/PaulMurrayCbr/DebounceInput/archive/master.zip). Rename the `DebounceInput-master` directory to `DebounceInput`, and place it in your library folder your `arduinosketchfolder/libraries/` (create the liobrary folder if necessary).
+You can get the library by [downloading the zip](https://github.com/PaulMurrayCbr/DebounceInput/archive/master.zip). Rename the `DebounceInput-master` directory to `DebounceInput`, and place it in your library folder your `arduinosketchfolder/libraries/` (create the folder if necessary).
 
 Alternatively, you can use git. Navigate to your `arduinosketchfolder/libraries/` folder (create the folder if necessary), and clone the repository there.
 

@@ -24,6 +24,16 @@ Use `pin` as a source of input samples. Performs an initial `pinMode(pin, INPUT_
 
 If you do not want the pinMode set to `INPUT_PULLUP`, use the no-argument constructor and `attach()` the pin in your `setup()`.
 
+# Members
+
+**[`byte risingThreshhold`](id:risingThreshhold)**
+
+A value which the internal filter must exceed to change from `false` (`LOW`) to  `true` (`HIGH`). The default value is `0x90`. The internal filter has a maximum value of 255, which means that if you set `risingThreshhold` to 255, then the filter can never rise and will remain stuck in the `false` (`LOW`) state.
+
+**[`byte fallingThreshhold`](id:fallingThreshhold)**
+
+A value which the internal filter must be less than to change from `true` (`HIGH`) to  `false` (`LOW`). The default value is `0x70`. The internal filter has a minimum value of 0, which means that if you set `fallingThreshhold` to 0, then the filter can never fall and will remain stuck in the `true` (`HIGH`) state.
+
 # Methods
 
 **[`boolean attach(int pin)`](id:attach)**

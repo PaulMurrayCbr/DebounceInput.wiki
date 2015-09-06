@@ -2,6 +2,8 @@
 
 You would not normally use this class directly, using [[DebouncedInput]] instead. But if your input is coming from something other than a pin, then using this class directly is an option.
 
+Another scenario where it might be useful to use this class directly is when you need to use some other sampling interval than 4ms. The `forceSample` method bypasses the sample rate limiting, allowing you to use the underlying debaounce algorithm on things other than manually operated buttons.
+
 # Constructors
 
 **[`DebounceFilter()`](id:DebounceFilter)**
@@ -11,6 +13,16 @@ Construct a `DebounceFilter`, initialising its state to `false`.
 **[`DebounceFilter(boolean initialState)`](id:DebounceFilter-boolean)**
 
 Construct a `DebounceFilter`, initialising its state to `initialState`.
+
+# Members
+
+**[`byte risingThreshhold`](id:risingThreshhold)**
+
+A value which the internal filter must exceed to change from `false` (`LOW`) to  `true` (`HIGH`). The default value is `0x90`. The internal filter has a maximum value of 255, which means that if you set `risingThreshhold` to 255, then the filter can never rise and will remain stuck in the `false` (`LOW`) state.
+
+**[`byte fallingThreshhold`](id:fallingThreshhold)**
+
+A value which the internal filter must be less than to change from `true` (`HIGH`) to  `false` (`LOW`). The default value is `0x70`. The internal filter has a minimum value of 0, which means that if you set `fallingThreshhold` to 0, then the filter can never fall and will remain stuck in the `true` (`HIGH`) state.
 
 # Methods
 

@@ -42,9 +42,13 @@ When adding the first filter * .25 to the second filter, if the current state of
 
 ## The schmitt trigger
 
-Simple as. The threshold values for the 8-bit second filter are `0x90` (to trigger a rise) and `0x70` (to trigger a fall). Because the second filter is stored in the high byte of the filter word, it simply a matter of comparing that word to `0x9000` or `0x7000`.
+Simple as. The threshold values for the 8-bit second filter are in public byte variables named `risingThreshhold` and `fallingThreshhold`. Default values are `0x90` (to trigger a rise) and `0x70` (to trigger a fall). 
 
-These values are experimental, and are hard-coded into the class. Although it might be nice to provide a way to configure them, it would complicate the code and would make the filter slower. Perhaps there might be a way to use the preprocessor to allow the programmer to override the constants.
+A state change from `HIGH` to `LOW` occurs if the filter value is **LESS THAN** fallingThreshhold. This means that if you set fallingThreshhold to 0, the state cannot change.
+
+A state change from `LOW` to `HIGH` occurs if the filter value is **GREATER THAN** risingThreshhold. This means that if you set risingThreshhold to 255, the state cannot change.
+
+You may need to experiment with these values. Tighter bounds make the filter more responsive, but may mean that it lets noise through. Wider bounds are safer, but may make the sensing of state changes unnaceptably slow.
 
 In any case: if the state changes, then both filters are forced to saturation. This is simply a matter of assigning a constant value to them. If the state does not change, then the 'state changed' bit is cleared.
 

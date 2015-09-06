@@ -1,4 +1,4 @@
-The DebounceInput algorithm is based on cactusjak's [Elegant debouncing solution with software Schmitt trigger emulation](http://forum.arduino.cc/index.php?topic=125297). I have made a few modifications.
+The DebounceInput algorithm is based on cactusjack's [Elegant debouncing solution with software Schmitt trigger emulation](http://forum.arduino.cc/index.php?topic=125297). I have made a few modifications.
 
 # Basically,
 
@@ -36,7 +36,7 @@ Both filters are stored side-by-side in a single `word` value. This means that t
 
 Notice that the bitshift and add always discards the lowest bit of the 8-bit value. I take advantage of this by using the lowest bit of the two filters to hold the current state of the output signal and the change bit.
 
-Notice that (255>>1)+(255>>2)+(255>>2) is 2 short of 255. To deal with this, when adding the signal to the first filter, I treat `HIGH` as having the value 65 rather than 64.
+Notice that (255>>1)+(255>>2)+(255>>2) is 2 short of 255. To deal with this, when adding the signal to the first filter, I treat `HIGH` as having the value 65 rather than 63.
 
 When adding the first filter * .25 to the second filter, if the current state of the debounced signal is `HIGH`, I add in an extra 2. It's not much, but without this the second filter cannot be driven to its maximum value. 
 

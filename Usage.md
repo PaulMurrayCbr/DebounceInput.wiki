@@ -1,4 +1,4 @@
-To use DebouncedInput, create an instance on an input pin, eg
+To use [[DebouncedInput]], create an instance on an input pin, eg
 
     DebouncedInput button(4);
 
@@ -48,5 +48,5 @@ If you need to detect either case, then use something like this:
     else if(button.falling()) {
     }
 
-For more detailed information, see the `src/DebounceInput.h` file.
+For more detailed information, see [[DebouncedInput]], [[DebounceFilter]], or the [`src/DebounceInput.h`](https://github.com/PaulMurrayCbr/DebounceInput/blob/master/src/DebounceInput.h) file.
 

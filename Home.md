@@ -1,4 +1,4 @@
-This is a library for the Arduino IDE for debouncing digital inputs (buttons, switches).
+DebounceInput is a library for the Arduino IDE for debouncing digital inputs (buttons, switches).
 
 The debounce algorithm is based on cactusjack's [Elegant debouncing solution with software Schmitt trigger emulation](http://forum.arduino.cc/index.php?topic=125297).
 
@@ -20,7 +20,7 @@ Features:
 	
 - Works pretty well
 
-	cactusjack's algorithm simulates a RC low-pass filter and trigger. firther refinements are discussed in [[Algorithm]].
+	cactusjack's algorithm simulates a RC low-pass filter and trigger. Further refinements are discussed in [[Algorithm]].
 
 
 	

@@ -1,10 +1,8 @@
-`DebouncedInput` wraps an input pin, providing an interface to detect debounced state and state changes on the pin.
+`DebouncedInput` attaches to an input pin, providing methods to detect debounced state and state changes on the pin. `DebouncedInput` is a simple/easy wrapper using an underlying [[DebounceFilter]] to do the work. 
 
-`DebouncedInput` uses a [[DebounceFilter]] to perform the debouncing.
+The one-argument constructor initialises the pin to `INPUT_PULLUP`, which is the usual case for most sketches. If you don't want this, then use the no-arg constructor and `attach()` the pin in your `setup()`.
 
-The constructor initialises the pin to `INPUT_PULLUP`, which is the usual case. If you don't want this, then you can set the pin mode in your setup(), or directly use [[DebounceFilter]].
-
-The pin should be 'read' frequently - at the top of your `loop( )` where you usually read all of your inputs. The underlying code will sample the pin no more than once every 4ms.
+The pin should be 'read' frequently - at the top of your `loop( )` where you usually read all of your inputs. The underlying code will sample the pin no more than once every 4ms. To bypass this, you will need to use [[DebounceFilter]] directly rather than use this easy wrapper class.
 
 The state change functions will indicate if the state changed as a result of the last read. This is done irrespective of whether or not the pin was actually sampled. This means that if you do two reads in sucession, by calling `read()` or by calling the convenience `readXX()` methods, then the second call will reset the state-chage bit.
 

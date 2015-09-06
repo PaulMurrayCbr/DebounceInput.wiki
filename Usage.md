@@ -57,5 +57,4 @@ If you need to detect either case, then use something like this:
     else if(button.falling()) {
     }
 
-For more detailed information, see [[DebouncedInput]], [[DebounceFilter]], or the [`src/DebounceInput.h`](https://github.com/PaulMurrayCbr/DebounceInput/blob/master/src/DebounceInput.h) file.
-
+For more detailed information one use and tuning, see [[DebouncedInput]], [[DebounceFilter]], and [[Algorithm]]. In particular, to bypass the 4ms sample rate limiting, use [[DebounceFilter]] directly.

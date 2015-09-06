@@ -12,7 +12,7 @@ Features:
 
 - Fast
 
-	The class does not use delay() to sample the input. The algorithm itself uses bit-fiddling and integer math to implement the filter algorithm.
+	The class does not use delay() to sample the input. The algorithm itself uses bit-fiddling and integer math to implement the filter algorithm - no floating point arithmetic.
 	
 - Easy to use for the usual case.
 

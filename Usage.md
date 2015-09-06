@@ -1,6 +1,15 @@
 To use [[DebouncedInput]], create an instance on an input pin, eg
 
     DebouncedInput button(4);
+    
+Or create an instance and then attach it to a pin in your setup
+
+    DebouncedInput button;
+
+    void setup() {
+    	pinMode(4, INPUT); // we have an external pullup resistor
+    	button.attach(4);
+    }        
 
 Then in your loop, make a call to `read()` to read the pin. This should be done frequently. The object will sample the input no more than once every 4ms, so provided you are calling read() more frequently than that, it should debounce correctly.
 

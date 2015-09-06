@@ -14,12 +14,25 @@ See the [[Examples]] for usage tips.
 
 # Constructor
 
-**[`DebounceInput(int pin)`](id:DebounceInput)**
+**[`DebounceInput`](id:DebounceInput)**
 
-Use `pin` as a source of input samples. Performs a `pinMode(pin, INPUT_PULLUP)` on the pin.
+Construct an instance unattached to a pin. The debounced signal will be a constant `false` (`LOW`).
 
+**[`DebounceInput(int pin)`](id:DebounceInput_int)**
+
+Use `pin` as a source of input samples. Performs an initial `pinMode(pin, INPUT_PULLUP)` on the pin. The pin is read and the filter is reset to the current state of the pin to stop spurious state changes.
+
+If you do not want the pinMode set to `INPUT_PULLUP`, use the no-argument constructor and `attach()` the pin in your `setup()`.
 
 # Methods
+
+**[`boolean attach(int pin)`](id:attach)**
+
+Attach the DebouncedInput to a pin. The pin is read and the filter is reset to the current state of the pin to stop spurious state changes.
+
+**[`boolean detach()`](id:detach)**
+
+Disconnects from the current pin (if any). The filter is reset to `false` (`LOW`).
 
 **[`boolean read()`](id:read)**
 

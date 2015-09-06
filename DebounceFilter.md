@@ -1,6 +1,6 @@
 `DebounceFilter` is the impementation of the debounce algorithm. For a discussion of how the algorithm works, see [[Algorithm]].
 
-You would not normally use this class directly, using [[`DebouncedInput`]] instead. But if your input is coming from something other than a pin, then using this class directly is an option.
+You would not normally use this class directly, using [[DebouncedInput]] instead. But if your input is coming from something other than a pin, then using this class directly is an option.
 
 # Constructors
 

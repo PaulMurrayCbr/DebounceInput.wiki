@@ -1,6 +1,6 @@
 `DebouncedInput` wraps an input pin, providing an interface to detect debounced state and state changes on the pin.
 
-`DebouncedInput` uses a [[`DebounceFilter`]] to perform the debouncing.
+`DebouncedInput` uses a [[DebounceFilter]] to perform the debouncing.
 
 The constructor initialises the pin to `INPUT_PULLUP`, which is the usual case. If you don't want this, then you can set the pin mode in your setup(), or directly use [[DebounceFilter]].
 

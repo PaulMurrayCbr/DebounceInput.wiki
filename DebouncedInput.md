@@ -25,11 +25,11 @@ Read the pin, return the debounced state.
 
 **[`boolean high()`](id:high)**
 
-`true` if the pin is `HIGH`.
+`true` if the debounced signal is `HIGH`.
 
 **[`boolean low()`](id:low)**
 
-`true` if the pin is `LOW`. This is a convenience method mainly intended for normally-open pushbuttons. `.low()` means the pushbutton is being held down.
+`true` if the debounced signal is `LOW`. This is a convenience method mainly intended for normally-open pushbuttons. `.low()` means the pushbutton is being held down.
 
 **[`boolean changing()`](id:changing)**
 

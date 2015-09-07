@@ -1,6 +1,6 @@
 DebounceInput is a library for the Arduino IDE for debouncing digital inputs (buttons, switches).
 
-See [[Usage]] for a quick-start. See [[Algorithm]] for a description of how it works.
+See [[Usage]] for a quick-start. See [[Algorithm]] for a description of how it works. See [[Installation]] for how to download and install it.
 
 Features:
 

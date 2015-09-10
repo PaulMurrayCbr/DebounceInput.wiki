@@ -1,5 +1,7 @@
 DebounceInput is a library for the Arduino IDE for debouncing digital inputs (buttons, switches).
 
+DebounceInput uses a simulated RC network and schmitt trigger. The trigger bounds are settable, allowing you to adjust the sensitivity. Methods are provided to rate-limit samples so as to provide consistent behaviour.
+
 See [[Usage]] for a quick-start. See [[Algorithm]] for a description of how it works. See [[Installation]] for how to download and install it.
 
 Features:

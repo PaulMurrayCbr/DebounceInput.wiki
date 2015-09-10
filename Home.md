@@ -4,14 +4,10 @@ See [[Usage]] for a quick-start. See [[Algorithm]] for a description of how it w
 
 Features:
 
-- **Small.** The DebouncedButton class has a sizeof 7. The underlying filter class has a sizeof 5.
+- **Small.** The DebouncedButton class has a sizeof 6. The underlying filter class has a sizeof 5.
 
 - **Fast.** The class does not use delay() to sample the input. The algorithm itself uses bit-fiddling and integer math to implement the filter algorithm - no floating point arithmetic.
 	
 - **Easy to use for the usual case.** Detecting a 'button down' event is a one-liner. See [[Usage]].
 	
 - **Works pretty well.** 	cactusjack's algorithm simulates a RC low-pass filter and trigger. Further refinements are discussed in [[Algorithm]].
-
-
-	
-	

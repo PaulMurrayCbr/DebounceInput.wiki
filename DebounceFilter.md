@@ -2,8 +2,6 @@
 
 You would not normally use this class directly, using [[DebouncedInput]] instead. But if your input is coming from something other than a pin, then using this class directly is an option.
 
-Another scenario where it might be useful to use this class directly is when you need to use some other sampling interval than 4ms. The `forceSample` method bypasses the sample rate limiting, allowing you to use the underlying debaounce algorithm on things other than manually operated buttons.
-
 # Constructors
 
 **[`DebounceFilter()`](id:DebounceFilter)**
@@ -28,11 +26,7 @@ A value which the internal filter must be less than to change from `true` (`HIGH
 
 **[`void addSample(boolean sample)`](id:addSample)**
 
-Add a raw sample to the filter. The sample may be ignored to keep the filter behaviour consistent over time, but the 'changing' bit will still be updated.
-
-**[`void forceSample(boolean sample)`](id:forceSample)**
-
-Add a raw sample to the filter, ignoring the time-based filtering.
+Add a sample to the filter.
 
 **[`state()`](id:state)**
 

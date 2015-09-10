@@ -15,18 +15,9 @@ The samples are rate-limited to one every 4ms. The purpose of this is to provide
 
 # In more detail
 
-## Time-based sampling
-
-Getting the easy stuff out of the way first :) . The DebounceFilter class holds a member named `mostRecent4ms`. Ths member is a byte - 8 bits. It holds `millis()` right-shifted by 2. That is, it holds the value of `millis()` accurate to 4ms, but only the lower 10 bits of it with the bottom 2 chopped off. This means that it will cycle every second or so, which is heaps - if you want your button debounced, you need to be reading it way more frequently than that.
-
-If a sample is provided to [[DebouanceFilter#sample]], and the current truncated `millis()` is still the same as `mostRecent4ms`, then the sample is dropped and not pushed into the filter.
-
-This means that if you push samples into the filter at exactly the right rate - slightly slower than one per second - they will all be ignored. But if you do that, then you are doing it wrong.
-
-
 ## The filter
 
-The algorithm uses a pair of 8-bit filters in sequence. I found that this seemed to work well. It may be that this is unnecessary, that using two filters in sequence is no different to using one filter with a lower weghting given to the incoming sample. However, that's how `DebounceFilter` currently works.
+The algorithm uses a pair of 8-bit filters in sequence. I found that this seemed to work well. It may be that this is unnecessary, that using two filters in sequence is no different to using one filter with a lower weghting given to the incoming sample. However, that's how [[DebounceFilter]] currently works.
 
 Rather than using floating point arithmetic, the value of each filter varies between 0 and 255. To multiply the filter by .75, I bit shift and add
 
@@ -51,6 +42,15 @@ A state change from `LOW` to `HIGH` occurs if the filter value is **GREATER THAN
 You may need to experiment with these values. Tighter bounds make the filter more responsive, but may mean that it lets noise through. Wider bounds are safer, but may make the sensing of state changes unnaceptably slow.
 
 In any case: if the state changes, then both filters are forced to saturation. This is simply a matter of assigning a constant value to them. If the state does not change, then the 'state changed' bit is cleared.
+
+## Time-based sampling
+
+A subclass of [[DebounceFilter]] named [[DebounceFilter4ms]] holds a member named `mostRecent4ms`. Ths member is a byte - 8 bits. It holds `millis()` right-shifted by 2. That is, it holds the value of `millis()` accurate to 4ms, but only the lower 10 bits of it with the bottom 2 chopped off. This means that it will cycle every second or so, which is heaps - if you want your button debounced, you need to be reading it way more frequently than that.
+
+If a sample is provided to [[DebounceFilter4ms#addSampleRateLimited]], and the current truncated `millis()` is still the same as `mostRecent4ms`, then the sample is dropped and not pushed into the filter.
+
+This means that if you push samples into the filter at exactly the right rate - slightly slower than one per second - they will all be ignored. But if you do that, then you are doing it wrong.
+
 
 # Code
 

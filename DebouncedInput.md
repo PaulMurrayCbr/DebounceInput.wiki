@@ -1,4 +1,4 @@
-`DebouncedInput` attaches to an input pin, providing methods to detect debounced state and state changes on the pin. `DebouncedInput` is a simple/easy wrapper using an underlying [[DebounceFilter]] to do the work. 
+`DebouncedInput` attaches to an input pin, providing methods to detect debounced state and state changes on the pin. `DebouncedInput` is a simple/easy wrapper using an underlying [[DebounceFilter4ms]] to do the work. 
 
 The one-argument constructor initialises the pin to `INPUT_PULLUP`, which is the usual case for most sketches. If you don't want this, then use the no-arg constructor and `attach()` the pin in your `setup()`.
 
@@ -34,13 +34,17 @@ A value which the internal filter must be less than to change from `true` (`HIGH
 
 # Methods
 
-**[`boolean attach(int pin)`](id:attach)**
+**[`void attach(int pin)`](id:attach)**
 
 Attach the DebouncedInput to a pin. The pin is read and the filter is reset to the current state of the pin to stop spurious state changes.
 
-**[`boolean detach()`](id:detach)**
+**[`void detach()`](id:detach)**
 
 Disconnects from the current pin (if any). The filter is reset to `false` (`LOW`).
+
+**[`boolean attached()`](id:detach)**
+
+True if the DebouncedInput is currently attached to a pin.
 
 **[`boolean read()`](id:read)**
 
